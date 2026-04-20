@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
 });
 
 export const metadata: Metadata = {
-  title: "ADHD Cal",
+  title: "Frocus",
   description: "Your focus-friendly calendar and alarm companion",
 };
 
@@ -33,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-gray-900`}
+        className={`${outfit.variable} font-sans antialiased text-slate-800 bg-slate-50 selection:bg-indigo-100`}
       >
         {/* Max-width container centred — looks good on desktop, native on 390px */}
         <div className="relative mx-auto flex min-h-screen max-w-[430px] flex-col">
