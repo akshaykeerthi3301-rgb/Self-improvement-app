@@ -34,6 +34,7 @@ export default function TodayPage() {
   const [nudge, setNudge] = useState<AINudge | null>(null);
   const [nudgeLoading, setNudgeLoading] = useState(false);
   const [justCompleted, setJustCompleted] = useState<string | null>(null);
+  const [levelUpToast, setLevelUpToast] = useState<number | null>(null);
   
   const [userProfile, setUserProfile] = useLocalStorage<UserProfile>("adhd-cal-profile", {
     level: 1,
@@ -70,7 +71,8 @@ export default function TodayPage() {
         if (newXp >= xpRequired) {
           newLevel += 1;
           newXp -= xpRequired;
-          alert(`🎉 Level up! You are now Level ${newLevel}`); // Simple for now
+          setLevelUpToast(newLevel);
+          setTimeout(() => setLevelUpToast(null), 3500);
         }
         
         const p = { ...prev, level: newLevel, xp: newXp, totalTasksDone: prev.totalTasksDone + 1 };
@@ -319,6 +321,19 @@ export default function TodayPage() {
         <div className="flex-1" />
 
         {/* ── Add Task button ── */}
+        {/* Level-up toast */}
+        {levelUpToast !== null && (
+          <div className="fixed top-5 left-1/2 z-[70] -translate-x-1/2 w-[calc(100%-2.5rem)] max-w-sm animate-slide-up">
+            <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 px-5 py-4 shadow-2xl shadow-amber-200">
+              <span className="text-3xl">🏆</span>
+              <div>
+                <p className="text-xs font-black uppercase tracking-widest text-amber-900/70">Level Up!</p>
+                <p className="text-base font-extrabold text-white">You reached Level {levelUpToast}!</p>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="mt-4 animate-slide-up relative z-10 pb-6" style={{ animationDelay: "250ms" }}>
           <button
             type="button"

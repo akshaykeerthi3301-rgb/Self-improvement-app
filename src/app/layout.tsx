@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
+import React from "react";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 

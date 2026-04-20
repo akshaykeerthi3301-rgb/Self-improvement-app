@@ -2,7 +2,7 @@
 
 import type { AIBreakdownResult, AIRoutineSuggestion, AINudge } from "@/types";
 
-const MODEL = "claude-sonnet-4-20250514";
+const MODEL = "claude-3-5-sonnet-20241022";
 
 async function callClaude(apiKey: string, systemPrompt: string, userPrompt: string): Promise<string> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
