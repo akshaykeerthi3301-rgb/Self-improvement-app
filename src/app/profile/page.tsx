@@ -72,7 +72,7 @@ export default function ProfilePage() {
   const stage = getStage(profile.level);
   const archetype = profile.archetype || "owl";
   const unassigned = !profile.assignedArchetype;
-  
+
   const rankName = unassigned ? "Unawakened Spirit" : TITLES[archetype as keyof typeof TITLES][stage - 1];
   const avatar = unassigned ? "🥚" : getImageOrEmoji(archetype, stage);
   const isImage = avatar.startsWith("/");
@@ -87,41 +87,41 @@ export default function ProfilePage() {
       </header>
 
       <div className="flex flex-col items-center animate-slide-up relative z-10" style={{ animationDelay: "100ms" }}>
-        
+
         {/* Evolution Avatar */}
         <div className="relative mb-8 flex h-[11rem] w-[11rem] items-center justify-center rounded-squircle bg-gradient-to-br from-indigo-500 via-violet-500 to-purple-600 shadow-luxury">
           {isImage ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img 
-              src={avatar} 
-              alt={rankName} 
-              className="h-full w-full object-cover rounded-squircle shadow-inner border-[3px] border-white/20 z-10" 
+            <img
+              src={avatar}
+              alt={rankName}
+              className="h-full w-full object-cover rounded-squircle shadow-inner border-[3px] border-white/20 z-10"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center rounded-squircle shadow-inner border-[3px] border-white/20 bg-white/10 z-10 text-7xl">
               {avatar}
             </div>
           )}
-          
+
           {/* Level Badge Overlay */}
           <div className="absolute -bottom-4 -right-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 text-white shadow-luxury border-4 border-slate-50 z-20 transition-transform hover:scale-110">
             <span className="text-2xl font-black">{profile.level}</span>
           </div>
-          
+
           {/* Decorative */}
           {!unassigned && <span className="absolute -left-4 top-2 text-3xl animate-pulse-soft z-0 drop-shadow-md">✨</span>}
         </div>
 
         <h2 className="mb-1.5 text-3xl font-extrabold text-slate-800 tracking-tight">{rankName}</h2>
         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
-          {unassigned 
-            ? "Your spirit animal slumbers..." 
+          {unassigned
+            ? "Your spirit animal slumbers..."
             : `Stage ${stage} ${archetype.charAt(0).toUpperCase() + archetype.slice(1)}`}
         </p>
 
         {/* Discovery Action */}
         {unassigned && (
-          <button 
+          <button
             onClick={handleDiscover}
             disabled={isDiscovering}
             className="mt-8 px-6 py-4 bg-slate-800 text-white font-bold rounded-2xl shadow-luxury transition-all active:scale-95 flex items-center justify-center w-full max-w-sm hover:bg-slate-700 hover:shadow-luxury-hover"
@@ -145,7 +145,7 @@ export default function ProfilePage() {
               <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent rounded-full pointer-events-none" />
             </div>
             <p className="mt-5 text-center text-xs font-semibold text-slate-400 group-hover:text-indigo-400 transition-colors">
-              {stage < 5 
+              {stage < 5
                 ? `Reach Level ${stage === 1 ? 5 : stage === 2 ? 10 : stage === 3 ? 15 : 25} to Evolve!`
                 : "Maximum evolution achieved! Keep maintaining your focus."}
             </p>
@@ -161,7 +161,7 @@ export default function ProfilePage() {
             <span className="mt-2 text-[10px] font-black uppercase tracking-widest text-amber-500">Day Streak</span>
           </div>
           <div className="flex flex-1 flex-col items-center justify-center rounded-[2rem] glass-card p-6 relative overflow-hidden transition-all hover:shadow-luxury hover:-translate-y-0.5">
-             <div className="absolute -left-4 -bottom-4 h-16 w-16 rounded-full bg-emerald-100/50 blur-xl"></div>
+            <div className="absolute -left-4 -bottom-4 h-16 w-16 rounded-full bg-emerald-100/50 blur-xl"></div>
             <span className="mb-2 text-4xl drop-shadow-md">🏆</span>
             <span className="text-4xl font-extrabold text-slate-800 tracking-tight">{profile.totalTasksDone}</span>
             <span className="mt-2 text-[10px] font-black uppercase tracking-widest text-emerald-500">Tasks Done</span>
